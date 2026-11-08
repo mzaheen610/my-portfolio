@@ -1,33 +1,9 @@
-import Hero from "../components/Hero";
-import Projects from "../components/Projects";
+import { useEffect } from "react";
 import About from "../components/About";
 import Contact from "../components/Contact";
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
-
-const HomePage = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (!location.hash) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-
-    const section = document.querySelector(location.hash);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [location]);
-
-  return (
-    <main className="flex-grow w-full flex flex-col">
-      <Hero />
-      <Projects />
-      <About />
-      <Contact />
-    </main>
-  );
-};
-
-export default HomePage;
+import Footer from "../components/Footer";
+import Hero from "../components/Hero";
+import Navbar from "../components/Navbar";
+import Projects from "../components/Projects";
+import { useProjects } from "../lib/portfolio";
+export default function HomePage() { const { projects } = useProjects(); useEffect(() => { if (window.location.hash) setTimeout(() => document.querySelector(window.location.hash)?.scrollIntoView(), 50); }, []); return <><Navbar /><main><Hero /><Projects projects={projects} /><About /><Contact /></main><Footer /></>; }
