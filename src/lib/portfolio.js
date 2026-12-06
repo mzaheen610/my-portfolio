@@ -34,10 +34,12 @@ const mediaOverrideSlugs = new Set([
   "rag-system-llamaindex-ollama",
   "embedded-ml-adaptive-cruise-control",
   "embedded-wake-word-detection-tinyml",
+  "quanser-qbot-remote-control",
 ]);
 const excludedProjectSlugs = new Set([
   "school-management-system",
   "embedded-lab-mapping-ros",
+  "robotics-hardware-integration-setup",
 ]);
 const localMediaBySlug = new Map(
   fallbackProjects
