@@ -203,7 +203,7 @@ export const projects = [
     techStack: ["Python", "LlamaIndex", "Ollama", "ChromaDB", "RAG"],
     github: "#",
     demo: null,
-    image: "/images/rag_system_output_sanitized.png",
+    image: "/images/rag_system.webp",
     category: "ai",
     source: "Resume",
   },
