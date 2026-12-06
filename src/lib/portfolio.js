@@ -35,6 +35,10 @@ const mediaOverrideSlugs = new Set([
   "embedded-ml-adaptive-cruise-control",
   "embedded-wake-word-detection-tinyml",
 ]);
+const excludedProjectSlugs = new Set([
+  "school-management-system",
+  "embedded-lab-mapping-ros",
+]);
 const localMediaBySlug = new Map(
   fallbackProjects
     .filter((project) => mediaOverrideSlugs.has(project.slug))
@@ -87,7 +91,9 @@ export function useProjects() {
     if (!supabase) return;
     supabase.from("projects").select("*").eq("published", true).order("sort_order", { ascending: true }).then(({ data, error }) => {
       if (!error && data?.length) {
-        const databaseProjects = data.map(fromDatabase);
+        const databaseProjects = data
+          .filter((project) => !excludedProjectSlugs.has(project.slug))
+          .map(fromDatabase);
         const databaseSlugs = new Set(databaseProjects.map((project) => project.slug));
         setProjects([
           ...databaseProjects,

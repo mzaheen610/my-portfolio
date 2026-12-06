@@ -1,25 +1,5 @@
 export const projects = [
   {
-    id: 1,
-    slug: "school-management-system",
-    name: "School Management System",
-    description:
-      "A comprehensive web-based school management system for managing students, teachers, and classes.",
-    longDescription:
-      "Built during my academic tenure, this Django-based system streamlined administrative tasks for schools. It includes role-based access control for administrators, teachers, and students with reporting and operational workflows.",
-    highlights: [
-      "Role-based modules for admin, teacher, and student users",
-      "Student enrollment, attendance tracking, and grade management",
-      "Scheduling and reporting utilities for school operations",
-    ],
-    techStack: ["Python", "Django", "PostgreSQL", "Bootstrap", "JavaScript"],
-    github: "https://github.com/mzaheen610/school-management-system",
-    demo: null,
-    image: "/images/school-management.png",
-    category: "fullstack",
-    source: "Portfolio",
-  },
-  {
     id: 2,
     slug: "image-compression-svd",
     name: "Image Compression using SVD",
@@ -100,26 +80,6 @@ export const projects = [
     github: "#",
     demo: null,
     image: "/images/icra_BARN_challenge_RL_PPO_training.png",
-    category: "robotics",
-    source: "Portfolio",
-  },
-  {
-    id: 6,
-    slug: "embedded-lab-mapping-ros",
-    name: "Embedded Lab Mapping with ROS",
-    description:
-      "A robotics mapping setup using ROS-based navigation and map generation workflows.",
-    longDescription:
-      "Built and tested a ROS mapping pipeline with hardware integration for map generation and navigation validation in constrained indoor environments.",
-    highlights: [
-      "Integrated ROS mapping stack on embedded platform",
-      "Validated mapping consistency in indoor lab conditions",
-      "Combined sensor streams for map quality verification",
-    ],
-    techStack: ["ROS", "Python", "SLAM", "Embedded Systems", "Linux"],
-    github: "#",
-    demo: null,
-    image: "/images/embedded_lab_map_ros.png",
     category: "robotics",
     source: "Portfolio",
   },
