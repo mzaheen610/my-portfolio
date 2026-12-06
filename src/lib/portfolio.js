@@ -27,24 +27,26 @@ export const fallbackProjects = seedProjects.map((project) => ({
   year: projectYears[project.slug],
 }));
 
-const mediaOverrideSlugs = new Set([
+const localOverrideSlugs = new Set([
   "image-compression-svd",
+  "shoplinky-virtual-product-placement",
   "rtos-distributed-digital-twin",
   "multimodal-sensor-fusion-autonomous-navigation",
   "rag-system-llamaindex-ollama",
   "embedded-ml-adaptive-cruise-control",
   "embedded-wake-word-detection-tinyml",
   "quanser-qbot-remote-control",
+  "mindcare-online-mental-health-platform",
 ]);
 const excludedProjectSlugs = new Set([
   "school-management-system",
   "embedded-lab-mapping-ros",
   "robotics-hardware-integration-setup",
 ]);
-const localMediaBySlug = new Map(
+const localOverridesBySlug = new Map(
   fallbackProjects
-    .filter((project) => mediaOverrideSlugs.has(project.slug))
-    .map(({ slug, image, video, gallery }) => [slug, { image, video, gallery }]),
+    .filter((project) => localOverrideSlugs.has(project.slug))
+    .map(({ slug, image, video, gallery, demo }) => [slug, { image, video, gallery, demo }]),
 );
 
 export const seedDatabaseProjects = fallbackProjects.map((project, index) => ({
@@ -65,7 +67,7 @@ export const seedDatabaseProjects = fallbackProjects.map((project, index) => ({
 }));
 
 export const fromDatabase = (project) => {
-  const localMedia = localMediaBySlug.get(project.slug);
+  const localOverrides = localOverridesBySlug.get(project.slug);
   return {
     id: project.id,
     slug: project.slug,
@@ -75,10 +77,10 @@ export const fromDatabase = (project) => {
     highlights: project.highlights || [],
     techStack: project.tech_stack || [],
     github: project.github_url,
-    demo: project.demo_url,
-    image: localMedia?.image || project.image_url || "/images/visual_results.png",
-    video: localMedia?.video,
-    gallery: localMedia?.gallery || [],
+    demo: localOverrides?.demo || project.demo_url,
+    image: localOverrides?.image || project.image_url || "/images/visual_results.png",
+    video: localOverrides?.video,
+    gallery: localOverrides?.gallery || [],
     category: project.category,
     featured: project.featured,
     year: project.year,

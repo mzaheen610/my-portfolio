@@ -38,7 +38,7 @@ export const projects = [
     ],
     techStack: ["Python", "OpenCV", "Computer Vision", "Image Processing"],
     github: "#",
-    demo: null,
+    demo: "https://ai.shoplinky.com/studio",
     image: "/images/shoplinky_virtual_product_placement.png",
     category: "cv",
     source: "Portfolio + Resume",
@@ -286,6 +286,34 @@ export const projects = [
     demo: null,
     image: "/images/wake_word_prediction.mp4",
     category: "embedded",
+    source: "Portfolio",
+  },
+  {
+    id: 16,
+    slug: "mindcare-online-mental-health-platform",
+    name: "MindCare Online Mental Health Platform",
+    description:
+      "An online mental healthcare platform for finding clinicians, booking appointments, and attending private video consultations.",
+    longDescription:
+      "MindCare's public platform lets people browse psychologists and psychiatrists by specialty, language, fee, and availability, book an appointment in an IST time slot, and connect from home by video. The site describes individual therapy, couples counseling, psychiatry and medication management, and support for young adults and teens. It also presents per-session UPI and card payments, with no subscription requirement.",
+    highlights: [
+      "Browse clinician profiles by specialty, language, fee, and availability",
+      "Book flexible evening and weekend appointments",
+      "Attend live video consultations from home",
+      "Explore individual, couples, psychiatry, and youth support services",
+      "Pay per session using UPI or cards",
+    ],
+    techStack: [
+      "Clinician Directory",
+      "Appointment Booking",
+      "Video Consultations",
+      "UPI & Card Payments",
+    ],
+    github: "#",
+    demo: "https://mindcare-five-theta.vercel.app/",
+    image:
+      "https://mindcare-five-theta.vercel.app/_next/image?url=%2Fimages%2Fvitaly-gariev-JyPAY9-WNE8-unsplash.jpg&w=3840&q=75",
+    category: "fullstack",
     source: "Portfolio",
   },
 ];
