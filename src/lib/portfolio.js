@@ -27,6 +27,20 @@ export const fallbackProjects = seedProjects.map((project) => ({
   year: projectYears[project.slug],
 }));
 
+const mediaOverrideSlugs = new Set([
+  "image-compression-svd",
+  "rtos-distributed-digital-twin",
+  "multimodal-sensor-fusion-autonomous-navigation",
+  "rag-system-llamaindex-ollama",
+  "embedded-ml-adaptive-cruise-control",
+  "embedded-wake-word-detection-tinyml",
+]);
+const localMediaBySlug = new Map(
+  fallbackProjects
+    .filter((project) => mediaOverrideSlugs.has(project.slug))
+    .map(({ slug, image, video, gallery }) => [slug, { image, video, gallery }]),
+);
+
 export const seedDatabaseProjects = fallbackProjects.map((project, index) => ({
   title: project.name,
   slug: project.slug,
@@ -44,22 +58,27 @@ export const seedDatabaseProjects = fallbackProjects.map((project, index) => ({
   sort_order: index + 1,
 }));
 
-export const fromDatabase = (project) => ({
-  id: project.id,
-  slug: project.slug,
-  name: project.title,
-  description: project.summary,
-  longDescription: project.description,
-  highlights: project.highlights || [],
-  techStack: project.tech_stack || [],
-  github: project.github_url,
-  demo: project.demo_url,
-  image: project.image_url || "/images/visual_results.png",
-  category: project.category,
-  featured: project.featured,
-  year: project.year,
-  source: "Portfolio",
-});
+export const fromDatabase = (project) => {
+  const localMedia = localMediaBySlug.get(project.slug);
+  return {
+    id: project.id,
+    slug: project.slug,
+    name: project.title,
+    description: project.summary,
+    longDescription: project.description,
+    highlights: project.highlights || [],
+    techStack: project.tech_stack || [],
+    github: project.github_url,
+    demo: project.demo_url,
+    image: localMedia?.image || project.image_url || "/images/visual_results.png",
+    video: localMedia?.video,
+    gallery: localMedia?.gallery || [],
+    category: project.category,
+    featured: project.featured,
+    year: project.year,
+    source: "Portfolio",
+  };
+};
 
 export function useProjects() {
   const [projects, setProjects] = useState(fallbackProjects);
@@ -67,7 +86,14 @@ export function useProjects() {
   useEffect(() => {
     if (!supabase) return;
     supabase.from("projects").select("*").eq("published", true).order("sort_order", { ascending: true }).then(({ data, error }) => {
-      if (!error && data?.length) setProjects(data.map(fromDatabase));
+      if (!error && data?.length) {
+        const databaseProjects = data.map(fromDatabase);
+        const databaseSlugs = new Set(databaseProjects.map((project) => project.slug));
+        setProjects([
+          ...databaseProjects,
+          ...fallbackProjects.filter((project) => !databaseSlugs.has(project.slug)),
+        ]);
+      }
       setLoading(false);
     });
   }, []);
