@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-export default function ProjectMedia({ src, alt, className, controls = false }) {
+export default function ProjectMedia({ src, alt, className, controls = false, loading }) {
   const isVideo = /\.(mp4|webm|mov)$/i.test(src);
 
   if (isVideo) {
@@ -12,11 +12,12 @@ export default function ProjectMedia({ src, alt, className, controls = false }) 
         loop={!controls}
         muted={!controls}
         playsInline
+        preload={controls ? "metadata" : "auto"}
       >
         <source src={src} />
       </video>
     );
   }
 
-  return <img className={className} src={src} alt={alt} />;
+  return <img className={className} src={src} alt={alt} loading={loading} />;
 }

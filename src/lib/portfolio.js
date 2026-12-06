@@ -30,8 +30,10 @@ export const fallbackProjects = seedProjects.map((project) => ({
 const localOverrideSlugs = new Set([
   "image-compression-svd",
   "shoplinky-virtual-product-placement",
+  "virtual-product-placement-scene-mapping",
   "rtos-distributed-digital-twin",
   "multimodal-sensor-fusion-autonomous-navigation",
+  "fir-filter-atmega32",
   "rag-system-llamaindex-ollama",
   "embedded-ml-adaptive-cruise-control",
   "embedded-wake-word-detection-tinyml",
@@ -46,7 +48,10 @@ const excludedProjectSlugs = new Set([
 const localOverridesBySlug = new Map(
   fallbackProjects
     .filter((project) => localOverrideSlugs.has(project.slug))
-    .map(({ slug, image, video, gallery, demo }) => [slug, { image, video, gallery, demo }]),
+    .map(({ slug, image, video, gallery, demo, imageCaption, videoCaption }) => [
+      slug,
+      { image, video, gallery, demo, imageCaption, videoCaption },
+    ]),
 );
 
 export const seedDatabaseProjects = fallbackProjects.map((project, index) => ({
@@ -79,7 +84,9 @@ export const fromDatabase = (project) => {
     github: project.github_url,
     demo: localOverrides?.demo || project.demo_url,
     image: localOverrides?.image || project.image_url || "/images/visual_results.png",
+    imageCaption: localOverrides?.imageCaption,
     video: localOverrides?.video,
+    videoCaption: localOverrides?.videoCaption,
     gallery: localOverrides?.gallery || [],
     category: project.category,
     featured: project.featured,
